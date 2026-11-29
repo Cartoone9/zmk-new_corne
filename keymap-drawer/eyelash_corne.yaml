@@ -29,7 +29,7 @@ layers:
   - L
   - ;
   - Home
-  - Ctrl
+  - Win/Cmd
   - Z
   - X
   - C
@@ -43,12 +43,61 @@ layers:
   - .
   - /
   - End
-  - Super
+  - Ctrl
   - {t: Shift, s: 2× Caps}
   - {t: Space, h: EXTRA}
   - {t: '$$mdi:backspace-outline$$', h: CODE, s: word ⌫}
   - {t: '$$mdi:keyboard-return$$', type: enter}
-  - Alt
+  - {t: ACCENT, h: Alt}
+  MAC:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Launcher
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Win/Cmd
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: '$$mdi:backspace-outline$$', h: CODE, s: word ⌫}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   CODE:
   - {t: ▽, type: trans}
   - '~'
@@ -113,7 +162,7 @@ layers:
   - {type: none}
   - {type: none}
   - {type: none}
-  - Super
+  - Win/Cmd
   - Alt
   - Ctrl
   - Shift
@@ -125,7 +174,7 @@ layers:
   - ↓
   - ↑
   - →
-  - {type: none}
+  - Select all
   - {type: none}
   - {type: none}
   - $$mdi:volume-off$$
@@ -135,12 +184,61 @@ layers:
   - $$mdi:skip-next$$
   - {type: none}
   - {type: none}
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  EXTRA_MAC:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - Lock
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - PrtSc
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Ctrl
+  - Alt
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
   - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Select all
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
-  - {type: none}
+  - Undo
+  - Cut
+  - Copy
+  - Paste
+  - Redo
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
@@ -196,6 +294,55 @@ layers:
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  NAV_MAC:
+  - {t: ▽, type: trans}
+  - Send tmp
+  - Send 1
+  - Send 2
+  - Send 3
+  - Send 4
+  - {type: none}
+  - Quit
+  - Close
+  - New window
+  - Focus full
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - WS tmp
+  - WS 1
+  - WS 2
+  - WS 3
+  - WS 4
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - Focus ←
+  - Focus ↓
+  - Focus ↑
+  - Focus →
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Win/Cmd
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   MOV_WIN:
   - {type: none}
   - {type: none}
@@ -245,6 +392,104 @@ layers:
   - {type: none}
   - {type: none}
   - {type: none}
+  MOV_WIN_MAC:
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - Move ↖
+  - Max gap
+  - Move ↗
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - Move ←
+  - Move ↓
+  - Move ↑
+  - Move →
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - Move ↙
+  - Max full
+  - Move ↘
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  ACCENT:
+  - {t: ▽, type: trans}
+  - â
+  - ê
+  - é
+  - è
+  - {t: ▽, type: trans}
+  - {type: none}
+  - û
+  - ù
+  - î
+  - ô
+  - œ
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - à
+  - {t: ▽, type: trans}
+  - ë
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ï
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - ç
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: none}
+  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - «
+  - »
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
   NUM:
   - {type: none}
   - {type: none}
@@ -274,7 +519,7 @@ layers:
   - '6'
   - '*'
   - {type: none}
-  - {type: none}
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
   - {type: none}
@@ -288,9 +533,9 @@ layers:
   - '3'
   - .
   - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - Space
   - {t: '$$mdi:backspace-outline$$', type: backspace}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -323,7 +568,7 @@ layers:
   - F6
   - F11
   - {type: none}
-  - {type: none}
+  - {t: ▽, type: trans}
   - {type: none}
   - {type: none}
   - {type: none}
@@ -337,14 +582,14 @@ layers:
   - F3
   - F10
   - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
-  - {type: none}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
   BOARD:
-  - {type: none}
+  - Boot
   - RGB on/off
   - Effect
   - White
@@ -359,14 +604,14 @@ layers:
   - {type: none}
   - {type: none}
   - BT 1
-  - BT 2
+  - BT 2 (Mac)
   - BT 3
   - BT 4
   - BT 5
   - {type: none}
   - {type: none}
   - {type: none}
-  - {type: none}
+  - Boot
   - {type: none}
   - {type: none}
   - {type: none}
@@ -377,11 +622,11 @@ layers:
   - {type: none}
   - {type: none}
   - {type: none}
-  - Clear all BT
   - {type: none}
   - {type: none}
   - {type: none}
-  - {type: none}
+  - PC mode
+  - Mac mode
   - {type: none}
   - {type: none}
   - {type: held}
@@ -395,21 +640,21 @@ layers:
 combos:
 - p: [23, 24]
   k: Esc
-  l: [BASE]
+  l: [BASE, MAC]
   a: top
 - p: [16, 17]
   k: NUM
-  l: [BASE]
+  l: [BASE, MAC]
   hidden: true
 - p: [15, 16, 17]
   k: FN
-  l: [BASE]
+  l: [BASE, MAC]
   hidden: true
 - p: [31, 32]
   k: MOV_WIN
-  l: [BASE]
+  l: [BASE, MAC]
   hidden: true
 - p: [40, 41]
   k: BOARD
-  l: [BASE]
+  l: [BASE, MAC]
   hidden: true
