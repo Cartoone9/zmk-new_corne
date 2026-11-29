@@ -33,11 +33,12 @@ draw_config:
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    /* One title color per group: typing / windows / numbers / board */
-    #BASE, #CODE, #EXTRA { fill: #2d3748; }
+    /* One title color per group: typing / windows / numbers / board / Mac overlays */
+    #BASE, #CODE, #EXTRA, #ACCENT { fill: #2d3748; }
     #NAV, #MOV_WIN { fill: #1f7a6d; }
     #NUM, #FN { fill: #6b46c1; }
     #BOARD { fill: #c05621; }
+    #MAC, #EXTRA_MAC, #NAV_MAC, #MOV_WIN_MAC { fill: #718096; }
     /* Keys held to reach the layer */
     rect.held, rect.combo.held {
       fill: #ffd966;
@@ -92,47 +93,83 @@ parse_config:
     mod_combiner: "{mod_1}+{mod_2}"
 
   # Labels by full binding (layer names are expanded to numbers:
-  # 0 BASE, 1 CODE, 2 EXTRA, 3 NAV, 4 MOV_WIN, 5 NUM, 6 FN, 7 BOARD)
+  # 0 BASE, 1 MAC, 2 CODE, 3 EXTRA, 4 EXTRA_MAC, 5 NAV, 6 NAV_MAC, 7 MOV_WIN,
+  # 8 MOV_WIN_MAC, 9 ACCENT, 10 NUM, 11 FN, 12 BOARD)
+  # The *_MAC layers only show the keys that differ in Mac mode.
   raw_binding_map:
     "&none": {t: "", type: none}
 
-    # BASE
+    # BASE / MAC
     "&kp LA(SPACE)": Launcher
+    "&kp LG(SPACE)": Launcher
     "&shift_caps": {t: Shift, s: "2× Caps"}
     # Tap part of the Backspace/CODE thumb (layer-tap entries must stay unmapped,
     # or keymap-drawer stops marking the held thumbs on CODE/EXTRA/NAV)
     "&bspc_word": {t: "$$mdi:backspace-outline$$", s: "word ⌫", type: backspace}
+    "&bspc_word_mac": {t: "$$mdi:backspace-outline$$", s: "word ⌫", type: backspace}
 
-    # EXTRA
+    # EXTRA / EXTRA_MAC
     "&kp C_BRI_DN": "Bright −"
     "&kp C_BRI_UP": "Bright +"
-    "&kp K_LOCK": Lock
+    "&kp LG(BSPC)": Lock
+    "&kp LC(LG(Q))": Lock
     "&kp PSCRN": PrtSc
-    # F18-F22 exist in the firmware for future use, but are not drawn
-    "&kp F18": {t: "", type: none}
-    "&kp F19": {t: "", type: none}
-    "&kp F20": {t: "", type: none}
-    "&kp F21": {t: "", type: none}
-    "&kp F22": {t: "", type: none}
+    "&kp LG(LS(N4))": PrtSc
+    "&kp LC(A)": Select all
+    "&kp LG(A)": Select all
+    "&kp LC(Z)": Undo
+    "&kp LG(Z)": Undo
+    "&kp LC(X)": Cut
+    "&kp LG(X)": Cut
+    "&kp LC(C)": Copy
+    "&kp LG(C)": Copy
+    "&kp LC(V)": Paste
+    "&kp LG(V)": Paste
+    "&kp LC(LS(Z))": Redo
+    "&kp LG(LS(Z))": Redo
 
-    # NAV (both thumbs)
+    # NAV (both thumbs) / NAV_MAC
     "&kp LA(N1)": WS 1
     "&kp LA(N2)": WS 2
     "&kp LA(N3)": WS 3
     "&kp LA(N4)": WS 4
+    "&kp RG(N1)": WS 1
+    "&kp RG(N2)": WS 2
+    "&kp RG(N3)": WS 3
+    "&kp RG(N4)": WS 4
     "&kp LA(LS(N1))": "Send 1"
     "&kp LA(LS(N2))": "Send 2"
     "&kp LA(LS(N3))": "Send 3"
     "&kp LA(LS(N4))": "Send 4"
+    "&kp RG(LS(N1))": "Send 1"
+    "&kp RG(LS(N2))": "Send 2"
+    "&kp RG(LS(N3))": "Send 3"
+    "&kp RG(LS(N4))": "Send 4"
     "&kp LA(S)": "WS tmp"
+    "&kp RG(S)": "WS tmp"
     "&kp LA(LS(S))": "Send tmp"
+    "&kp RG(LS(S))": "Send tmp"
     "&kp LA(W)": Close
+    "&kp RG(W)": Close
     "&kp LA(Q)": Quit
+    "&kp RG(Q)": Quit
     "&kp LA(N)": New window
+    "&kp RG(N)": New window
     "&kp LA(F)": Focus full
+    "&kp RG(F)": Focus full
     "&kp LS(TAB)": "⇤ Tab"
 
-    # MOV_WIN (C+V)
+    # Focus (NAV middle row)
+    "&kp LA(H)": "Focus ←"
+    "&kp LA(J)": "Focus ↓"
+    "&kp LA(K)": "Focus ↑"
+    "&kp LA(L)": "Focus →"
+    "&kp RG(H)": "Focus ←"
+    "&kp RG(J)": "Focus ↓"
+    "&kp RG(K)": "Focus ↑"
+    "&kp RG(L)": "Focus →"
+
+    # MOV_WIN (C+V) / MOV_WIN_MAC
     "&kp LG(LEFT)": "Move ←"
     "&kp LG(DOWN)": "Move ↓"
     "&kp LG(UP)": "Move ↑"
@@ -143,12 +180,33 @@ parse_config:
     "&kp LG(K)": "Move ↘"
     "&kp LG(ENTER)": "Max gap"
     "&kp LG(LS(ENTER))": "Max full"
+    "&kp LC(LA(LG(LEFT)))": "Move ←"
+    "&kp LC(LA(LG(DOWN)))": "Move ↓"
+    "&kp LC(LA(LG(UP)))": "Move ↑"
+    "&kp LC(LA(LG(RIGHT)))": "Move →"
+    "&kp LC(LA(LG(U)))": "Move ↖"
+    "&kp LC(LA(LG(I)))": "Move ↗"
+    "&kp LC(LA(LG(J)))": "Move ↙"
+    "&kp LC(LA(LG(K)))": "Move ↘"
+    "&kp LC(LA(LG(ENTER)))": "Max gap"
+    "&kp LC(LA(LG(LS(ENTER))))": "Max full"
 
-    # Focus (NAV middle row)
-    "&kp LA(H)": "Focus ←"
-    "&kp LA(J)": "Focus ↓"
-    "&kp LA(K)": "Focus ↑"
-    "&kp LA(L)": "Focus →"
+    # ACCENT (tap Alt, then the key): AltGr codes of the qwerty-fr layout
+    "&kp RA(W)": "é"
+    "&kp RA(E)": "è"
+    "&kp RA(N3)": "ê"
+    "&kp RA(D)": "ë"
+    "&kp RA(A)": "à"
+    "&kp RA(Q)": "â"
+    "&kp RA(C)": "ç"
+    "&kp RA(U)": "ù"
+    "&kp RA(N7)": "û"
+    "&kp RA(N8)": "î"
+    "&kp RA(N9)": "ô"
+    "&kp RA(K)": "ï"
+    "&kp RA(P)": "œ"
+    "&kp RA(LBKT)": "«"
+    "&kp RA(RBKT)": "»"
 
     # BOARD (/ + End)
     "&rgb_ug RGB_TOG": RGB on/off
@@ -161,12 +219,14 @@ parse_config:
     "&rgb_ug RGB_SAI": "Sat +"
     "&rgb_ug RGB_SAD": "Sat −"
     "&bt BT_SEL 0": BT 1
-    "&bt BT_SEL 1": BT 2
+    "&bt BT_SEL 1": "BT 2 (Mac)"
     "&bt BT_SEL 2": BT 3
     "&bt BT_SEL 3": BT 4
     "&bt BT_SEL 4": BT 5
     "&bt BT_CLR": Clear BT
-    "&bt BT_CLR_ALL": Clear all BT
+    "&tog_off 1": PC mode
+    "&tog_on 1": Mac mode
+    "&bootloader": Boot
 
   # Labels by keycode (no Shift legends: they only add noise on the symbol layers)
   zmk_keycode_map:
@@ -216,7 +276,7 @@ parse_config:
     LCTRL: Ctrl
     LALT: Alt
     LSHIFT: Shift
-    LGUI: Super
+    LGUI: Win/Cmd
 
     UP: "↑"
     DOWN: "↓"

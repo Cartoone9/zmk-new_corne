@@ -11,14 +11,23 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
 
-#define BASE    0
-#define CODE    1
-#define EXTRA   2
-#define NAV     3
-#define MOV_WIN 4
-#define NUM     5
-#define FN      6
-#define BOARD   7
+// Layer order matters: a higher layer wins over a lower one.
+// The *_MAC layers are overlays: transparent except for the keys that differ on macOS.
+// MAC is on while Mac mode is on (set from the Bluetooth profile by src/os_mode.c,
+// or by hand from BOARD); the other *_MAC layers follow it (conditional layers).
+#define BASE        0
+#define MAC         1   // must stay the 2nd layer (mac_layer node, read by src/os_mode.c)
+#define CODE        2
+#define EXTRA       3
+#define EXTRA_MAC   4
+#define NAV         5
+#define NAV_MAC     6
+#define MOV_WIN     7
+#define MOV_WIN_MAC 8
+#define ACCENT      9
+#define NUM         10
+#define FN          11
+#define BOARD       12
 
 &mmv_input_listener { input-processors = <&zip_xy_scaler 2 1>; };
 
@@ -42,59 +51,68 @@
     quick-tap-ms = <175>;
 };
 
+// Sticky layer (ACCENT): a Shift pressed after the Alt tap must not use up the
+// sticky layer, so "tap Alt, then Shift+E" gives É (quick-release is already the default)
+&sl {
+    ignore-modifiers;
+};
+
 / {
-    // Hold both thumbs (EXTRA + CODE) to get NAV
     conditional_layers {
         compatible = "zmk,conditional-layers";
+        // Hold both thumbs (EXTRA + CODE) to get NAV
         tri_layer {
             if-layers = <EXTRA CODE>;
             then-layer = <NAV>;
         };
+        // Mac overlays
+        extra_mac {
+            if-layers = <EXTRA MAC>;
+            then-layer = <EXTRA_MAC>;
+        };
+        nav_mac {
+            if-layers = <EXTRA CODE MAC>;
+            then-layer = <NAV_MAC>;
+        };
+        mov_win_mac {
+            if-layers = <MOV_WIN MAC>;
+            then-layer = <MOV_WIN_MAC>;
+        };
     };
 
+    // Combos only fire when the highest active layer is in their list:
+    // MAC must be listed, or no combo works in Mac mode
     combos {
         compatible = "zmk,combos";
         combo_kj_esc {
             timeout-ms = <50>;
             key-positions = <23 24>; // J and K positions
             bindings = <&kp ESC>;
-            layers = <0>;
+            layers = <BASE MAC>;
         };
-//        combo_mcomma_enter {
-//            timeout-ms = <50>;
-//            key-positions = <37 38>; // M and , positions
-//            bindings = <&kp ENTER>;
-//            layers = <0>;
-//        };
         combo_df_numpad {
             timeout-ms = <50>;
             key-positions = <16 17>; // D and F positions
             bindings = <&mo NUM>;
-            layers = <0>;
+            layers = <BASE MAC>;
         };
-//        combo_cv_fn {
-//            timeout-ms = <50>;
-//            key-positions = <31 32>; // C and V positions
-//            bindings = <&mo FN>;
-//            layers = <0>;
-//        };
         combo_sdf_fn {
             timeout-ms = <50>;
             key-positions = <15 16 17>; // S, D and F positions
             bindings = <&mo FN>;
-            layers = <0>;
+            layers = <BASE MAC>;
         };
         combo_cv_mov_win {
             timeout-ms = <50>;
             key-positions = <31 32>; // C and V positions
             bindings = <&mo MOV_WIN>;
-            layers = <0>;
+            layers = <BASE MAC>;
         };
         combo_slash_end_board {
             timeout-ms = <50>;
             key-positions = <40 41>; // / (right of DOT) and END positions
             bindings = <&mo BOARD>;
-            layers = <0>;
+            layers = <BASE MAC>;
         };
     };
 
@@ -106,8 +124,15 @@
             tapping-term-ms = <200>;
             bindings = <&kp LEFT_SHIFT>, <&led_caps_lock>;
         };
-        // Backspace; Shift+Backspace deletes the previous word (Alt+Backspace)
+        // Backspace; Shift+Backspace deletes the previous word
+        // (Ctrl+Backspace on Windows/Linux, Option+Backspace on macOS)
         bspc_word: bspc_word {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp BSPC>, <&kp LC(BSPC)>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+        bspc_word_mac: bspc_word_mac {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp BSPC>, <&kp LA(BSPC)>;
@@ -122,53 +147,46 @@
             quick-tap-ms = <175>;
             bindings = <&mo>, <&bspc_word>;
         };
-        f_nav2: f_nav2 {
-            compatible = "zmk,behavior-tap-dance";
-            label = "TD_F_NAV2";
-            #binding-cells = <0>;
+        lt_bspc_mac: lt_bspc_mac {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
             tapping-term-ms = <200>;
-            bindings = <&kp F>, <&sl MOV_WIN>;
+            quick-tap-ms = <175>;
+            bindings = <&mo>, <&bspc_word_mac>;
+        };
+        // Hold: Alt. Tap: the next key comes from ACCENT.
+        // Balanced, so a quick roll from the Alt tap into the letter still gives the accent
+        alt_acc: alt_acc {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&sl>;
+        };
+        // PC / Mac mode by hand (normally set from the Bluetooth profile)
+        tog_on: tog_on {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer On";
+            toggle-mode = "on";
+        };
+        tog_off: tog_off {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer Off";
+            toggle-mode = "off";
         };
 
-        // desktop shortcuts
-        desk_5: desk_5 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <50>;
-            bindings = <&macro_press &kp LALT>,
-                <&macro_tap &kp N5>,
-                <&macro_release &kp LALT>;
-        };
-
-        alt_tab: alt_tab {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <50>;
-            bindings = <&macro_press &kp LALT>,
-                <&macro_tap &kp TAB>,
-                <&macro_release &kp LALT>;
-        };
-        ctrl_bspc: ctrl_bspc {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <50>;
-            bindings = <&macro_press &kp LCTRL>,
-                <&macro_tap &kp BSPC>,
-                <&macro_release &kp LCTRL>;
-        };
+		// tap-ms 150: macOS ignores a Caps Lock press shorter than ~80 ms (default is 30)
 		led_caps_lock: led_caps_lock {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             wait-ms = <50>;
+            tap-ms = <150>;
             bindings = <&macro_tap &kp CAPS>,
                 <&macro_tap &rgb_ug RGB_TOG>;
         };
-    };
-
-    rgb_encoder: rgb_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
     };
 
     scroll_encoder: scroll_encoder {
@@ -181,13 +199,27 @@
     keymap {
         compatible = "zmk,keymap";
 
+        // PC mode (Windows/Linux): Ctrl on the left outer thumb, Super/Win in the corner
         base_layer {
             display-name = "BASE";
             bindings = <
 &kp DEL    &kp Q     &kp W      &kp E     &kp R			&kp T                                  &none                       &kp Y           &kp U        &kp I      &kp O    &kp P       &kp LA(SPACE)
 &kp TAB    &kp A     &kp S      &kp D     &kp F			&kp G                           &none  &none    &none              &kp H           &kp J        &kp K      &kp L    &kp SEMI    &kp HOME
-&kp LCTRL  &kp Z     &kp X      &kp C     &kp V			&kp B            &none                 &none                       &kp N           &kp M        &kp COMMA  &kp DOT  &kp FSLH    &kp END
-                                &kp LGUI  &shift_caps   &lt EXTRA SPACE                                                &lt_bspc CODE 0 &kp ENTER    &kp LALT
+&kp LGUI   &kp Z     &kp X      &kp C     &kp V			&kp B            &none                 &none                       &kp N           &kp M        &kp COMMA  &kp DOT  &kp FSLH    &kp END
+                                &kp LCTRL &shift_caps   &lt EXTRA SPACE                                                &lt_bspc CODE 0 &kp ENTER    &alt_acc LALT ACCENT
+            >;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+        };
+
+        // Mac mode: Cmd on the left outer thumb, Ctrl in the corner, Cmd+Space launcher,
+        // Option+Backspace word delete
+        mac_layer: mac_layer {
+            display-name = "MAC";
+            bindings = <
+&trans    &trans    &trans     &trans     &trans      &trans                                &none                   &trans          &trans      &trans      &trans      &trans     &kp LG(SPACE)
+&trans    &trans    &trans     &trans     &trans      &trans                       &none    &none    &none          &trans          &trans      &trans      &trans      &trans     &trans
+&kp LCTRL &trans    &trans     &trans     &trans      &trans              &none             &none                   &trans          &trans      &trans      &trans      &trans     &trans
+                               &kp LGUI   &trans      &trans                                                        &lt_bspc_mac CODE 0     &trans      &trans
             >;
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
         };
@@ -195,21 +227,35 @@
         code_layer {
             display-name = "CODE";
             bindings = <
-&trans    &kp TILDE   &kp LT        &kp GT      &kp PERCENT    &kp BSLH                                 &none                   &kp PLUS         &kp DQT      &kp LBRC   &kp RBRC  &kp COLON     &trans   
-&trans    &kp HASH    &kp EXCL      &kp EQUAL   &kp AMPS       &kp PIPE                        &none    &none    &none          &kp MINUS        &kp SQT      &kp LPAR   &kp RPAR  &trans        &trans   
-&trans    &kp GRAVE   &kp CARET     &kp DOLLAR  &kp AT         &kp QMARK           &none                &none                   &kp UNDER        &kp STAR     &kp LBKT   &kp RBKT  &trans        &trans   
+&trans    &kp TILDE   &kp LT        &kp GT      &kp PERCENT    &kp BSLH                                 &none                   &kp PLUS         &kp DQT      &kp LBRC   &kp RBRC  &kp COLON     &trans
+&trans    &kp HASH    &kp EXCL      &kp EQUAL   &kp AMPS       &kp PIPE                        &none    &none    &none          &kp MINUS        &kp SQT      &kp LPAR   &kp RPAR  &trans        &trans
+&trans    &kp GRAVE   &kp CARET     &kp DOLLAR  &kp AT         &kp QMARK           &none                &none                   &kp UNDER        &kp STAR     &kp LBKT   &kp RBKT  &trans        &trans
                                     &trans      &trans         &trans                                                   &trans           &trans       &trans
             >;
             sensor-bindings = <&scroll_encoder>;
         };
 
+        // Clipboard row on the right bottom row, Select all right of the arrows.
+        // Lock = Super+Backspace (Hyprland); on Windows use Win+L ([28] + L)
         extra_layer {
             display-name = "EXTRA";
             bindings = <
-&none     &none            &kp C_BRI_DN	 &kp C_BRI_UP   &none           &none                                   &none                 &kp K_LOCK	   &kp PGDN    &kp PGUP  &kp PSCRN  &none	  &none
-&none     &kp LGUI	   &kp LALT      &kp LCTRL      &kp LSHIFT      &none                          &none    &none    &none        &kp LEFT  	   &kp DOWN    &kp UP    &kp RIGHT  &none      &none
-&none     &kp C_MUTE       &kp C_VOL_DN  &kp C_VOL_UP   &kp C_PP        &kp C_NEXT		&none				    &none				  &kp F18  	   &kp F19     &kp F20   &kp F21    &kp F22    &none
+&none     &none            &kp C_BRI_DN	 &kp C_BRI_UP   &none           &none                                   &none                 &kp LG(BSPC)  &kp PGDN    &kp PGUP  &kp PSCRN  &none	  &none
+&none     &kp LGUI	   &kp LALT      &kp LCTRL      &kp LSHIFT      &none                          &none    &none    &none        &kp LEFT  	   &kp DOWN    &kp UP    &kp RIGHT  &kp LC(A)  &none
+&none     &kp C_MUTE       &kp C_VOL_DN  &kp C_VOL_UP   &kp C_PP        &kp C_NEXT		&none				    &none				  &kp LC(Z)    &kp LC(X)   &kp LC(C) &kp LC(V)  &kp LC(LS(Z)) &none
 									     &trans		    &trans          &trans														  &trans    &trans      &trans
+            >;
+            sensor-bindings = <&scroll_encoder>;
+        };
+
+        // macOS: Option (word jump/delete) on D like Ctrl on PC, Ctrl on S, Cmd shortcuts
+        extra_mac_layer {
+            display-name = "EXTRA_MAC";
+            bindings = <
+&trans    &trans           &trans        &trans         &trans          &trans                                  &none                 &kp LC(LG(Q)) &trans     &trans    &kp LG(LS(N4)) &trans  &trans
+&trans    &trans           &kp LCTRL     &kp LALT       &trans          &trans                         &none    &none    &none        &trans        &trans     &trans    &trans     &kp LG(A)  &trans
+&trans    &trans           &trans        &trans         &trans          &trans              &none               &none                 &kp LG(Z)     &kp LG(X)  &kp LG(C) &kp LG(V)  &kp LG(LS(Z)) &trans
+                                         &trans         &trans          &trans                                                        &trans        &trans     &trans
             >;
             sensor-bindings = <&scroll_encoder>;
         };
@@ -225,6 +271,20 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
+        // macOS (no window manager): Alt+key becomes Cmd+key, Cmd+Tab for the app switch.
+        // Right Cmd (RG) acts like Cmd on macOS; it keeps these codes apart from the
+        // Super+J/K of MOV_WIN in the keymap drawing
+        nav_mac_layer {
+            display-name = "NAV_MAC";
+            bindings = <
+&trans    &kp RG(LS(S))     &kp RG(LS(N1))     &kp RG(LS(N2))     &kp RG(LS(N3))     &kp RG(LS(N4))             &none                   &kp RG(Q)        &kp RG(W)        &kp RG(N)        &kp RG(F)        &trans    &trans
+&trans    &kp RG(S)         &kp RG(N1)         &kp RG(N2)         &kp RG(N3)         &kp RG(N4)         &none  &none    &none          &kp RG(H)        &kp RG(J)        &kp RG(K)        &kp RG(L)        &trans    &trans
+&trans    &trans            &trans             &trans             &trans             &trans             &none             &none                   &trans           &trans           &kp LGUI         &trans           &trans    &trans
+                                               &trans             &trans             &trans                                                       &trans           &trans           &trans
+            >;
+            sensor-bindings = <&scroll_encoder>;
+        };
+
         mov_win_layer {
             display-name = "MOV_WIN";
             bindings = <
@@ -236,34 +296,64 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
+        // macOS: Super+... becomes Ctrl+Option+Cmd+... (Cmd+arrows edit text on macOS)
+        mov_win_mac_layer {
+            display-name = "MOV_WIN_MAC";
+            bindings = <
+&trans    &trans    &trans     &trans     &trans      &trans                          &none                   &trans                 &kp LC(LA(LG(U)))     &kp LC(LA(LG(ENTER)))      &kp LC(LA(LG(I)))      &trans     &trans
+&trans    &trans    &trans     &trans     &trans      &trans                   &none  &none    &none          &kp LC(LA(LG(LEFT)))   &kp LC(LA(LG(DOWN)))  &kp LC(LA(LG(UP)))         &kp LC(LA(LG(RIGHT)))  &trans     &trans
+&trans    &trans    &trans     &trans     &trans      &trans        &none             &none                   &trans                 &kp LC(LA(LG(J)))     &kp LC(LA(LG(LS(ENTER))))  &kp LC(LA(LG(K)))      &trans     &trans
+                               &trans     &trans      &trans                                                  &trans                 &trans                &trans
+            >;
+            sensor-bindings = <&scroll_encoder>;
+        };
+
+        // Tap Alt, then one key. Sends AltGr+key for the qwerty-fr layout
+        // (install qwerty-fr on each computer). Hold Shift too for capitals.
+        accent_layer {
+            display-name = "ACCENT";
+            bindings = <
+&trans    &kp RA(Q)  &kp RA(N3)  &kp RA(W)  &kp RA(E)  &trans                              &none                  &kp RA(N7)  &kp RA(U)  &kp RA(N8)    &kp RA(N9)    &kp RA(P)  &trans
+&trans    &kp RA(A)  &trans      &kp RA(D)  &trans     &trans                     &none    &none    &none         &trans      &trans     &kp RA(K)     &trans        &trans     &trans
+&trans    &trans     &trans      &kp RA(C)  &trans     &trans            &none             &none                  &trans      &trans     &kp RA(LBKT)  &kp RA(RBKT)  &trans     &trans
+                                 &trans     &trans     &trans                                                     &trans      &trans     &trans
+            >;
+            sensor-bindings = <&scroll_encoder>;
+        };
+
+        // Modifiers pass through (thumbs and the corner), Space on the left inner thumb,
+        // plain Backspace on the right inner thumb
         numpad_layer {
             display-name = "NUM";
             bindings = <
 &none     &none     &none      &none      &none       &none                              &none					&kp PLUS    &kp N7     &kp N8     &kp N9     &kp FSLH   &none
 &none     &none     &none      &none      &none       &none                     &none    &none    &none         &kp MINUS	&kp N4     &kp N5     &kp N6     &kp STAR   &none
-&none     &none     &none      &none      &none       &none            &none             &none					&kp N0      &kp N1     &kp N2     &kp N3     &kp DOT    &none
-                               &none      &none       &none                                                     &kp BSPC    &trans     &trans
+&trans    &none     &none      &none      &none       &none            &none             &none					&kp N0      &kp N1     &kp N2     &kp N3     &kp DOT    &none
+                               &trans     &trans      &kp SPACE                                                 &kp BSPC    &trans     &trans
             >;
             sensor-bindings = <&scroll_encoder>;
         };
 
+        // Modifiers pass through (thumbs and the corner), for Ctrl/Shift/Alt + F-keys
         fn_layer {
             display-name = "FN";
             bindings = <
 &none     &none     &none      &none      &none       &none                                    &none                         &none       &kp F7     &kp F8     &kp F9     &kp F12    &none
 &none     &none     &none      &none      &none       &none                           &none    &none    &none                &none       &kp F4     &kp F5     &kp F6     &kp F11    &none
-&none     &none     &none      &none      &none       &none            &none                   &none                         &none       &kp F1     &kp F2     &kp F3     &kp F10    &none
-                               &none      &none       &none                                                                  &none       &none      &none
+&trans    &none     &none      &none      &none       &none            &none                   &none                         &none       &kp F1     &kp F2     &kp F3     &kp F10    &none
+                               &trans     &trans      &trans                                                                 &trans      &trans     &trans
             >;
             sensor-bindings = <&scroll_encoder>;
         };
 
+        // Bootloader on each half (each half flashes on its own; the right one is on H,
+        // reachable while the right pinky holds the combo); PC/Mac mode by hand on N/M
         board_layer {
             display-name = "BOARD";
             bindings = <
-&none    &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_COLOR_HSB(0,0,100)  &rgb_ug RGB_BRI    &rgb_ug RGB_BRD                  &none                    &rgb_ug RGB_HUI       &rgb_ug RGB_HUD         &rgb_ug RGB_SAI        &rgb_ug RGB_SAD       &none     &none
-&none    &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2                    &bt BT_SEL 3       &bt BT_SEL 4             &none   &none    &none           &none       &none         &none        &none       &none     &none
-&none    &bt BT_CLR       &none            &none                           &none              &bt BT_CLR_ALL      &none        &none                    &none       &none         &none        &none       &none     &none
+&bootloader &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &rgb_ug RGB_COLOR_HSB(0,0,100)  &rgb_ug RGB_BRI    &rgb_ug RGB_BRD                  &none                    &rgb_ug RGB_HUI       &rgb_ug RGB_HUD         &rgb_ug RGB_SAI        &rgb_ug RGB_SAD       &none     &none
+&none    &bt BT_SEL 0     &bt BT_SEL 1     &bt BT_SEL 2                    &bt BT_SEL 3       &bt BT_SEL 4             &none   &none    &none           &bootloader &none         &none        &none       &none     &none
+&none    &bt BT_CLR       &none            &none                           &none              &none               &none        &none                    &tog_off MAC &tog_on MAC     &none        &none       &none     &none
                           &none            &none                           &none                                                                        &none       &none         &none
             >;
             sensor-bindings = <&scroll_encoder>;
