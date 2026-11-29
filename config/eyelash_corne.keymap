@@ -236,11 +236,12 @@
         };
 
         // Clipboard row on the right bottom row, Select all right of the arrows.
-        // Lock = Super+Backspace (Hyprland); on Windows use Win+L ([28] + L)
+        // Lock = Super+Backspace (Hyprland); on Windows use Win+L ([28] + L).
+        // Power menu = Super+Esc (Hyprland wlogout) on T, next to Lock
         extra_layer {
             display-name = "EXTRA";
             bindings = <
-&none     &none            &kp C_BRI_DN	 &kp C_BRI_UP   &none           &none                                   &none                 &kp LG(BSPC)  &kp PGDN    &kp PGUP  &kp PSCRN  &none	  &none
+&none     &none            &kp C_BRI_DN	 &kp C_BRI_UP   &none           &kp LG(ESC)                             &none                 &kp LG(BSPC)  &kp PGDN    &kp PGUP  &kp PSCRN  &none	  &none
 &none     &kp LGUI	   &kp LALT      &kp LCTRL      &kp LSHIFT      &none                          &none    &none    &none        &kp LEFT  	   &kp DOWN    &kp UP    &kp RIGHT  &kp LC(A)  &none
 &none     &kp C_MUTE       &kp C_VOL_DN  &kp C_VOL_UP   &kp C_PP        &kp C_NEXT		&none				    &none				  &kp LC(Z)    &kp LC(X)   &kp LC(C) &kp LC(V)  &kp LC(LS(Z)) &none
 									     &trans		    &trans          &trans														  &trans    &trans      &trans

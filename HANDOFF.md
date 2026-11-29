@@ -31,6 +31,7 @@ The keymap was reworked on the Mac (2026-11-29/30) so one firmware works on macO
 | Key | Sends |
 |---|---|
 | Y | **Lock = Super+Backspace** (the user's Hyprland lock bind) |
+| T | **Power menu = Super+Esc** (Hyprland wlogout; added on the ThinkPad 2026-11-30) |
 | U / I | PgDn / PgUp |
 | O | PrtSc (Print) |
 | A / S / D / F (hold) | Super / Alt / Ctrl / Shift, e.g. D + arrows = Ctrl+arrows (word jump) |

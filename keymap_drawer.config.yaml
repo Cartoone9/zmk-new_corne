@@ -112,6 +112,7 @@ parse_config:
     "&kp C_BRI_DN": "Bright −"
     "&kp C_BRI_UP": "Bright +"
     "&kp LG(BSPC)": Lock
+    "&kp LG(ESC)": Power menu
     "&kp LC(LG(Q))": Lock
     "&kp PSCRN": PrtSc
     "&kp LG(LS(N4))": PrtSc
