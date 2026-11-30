@@ -24,7 +24,7 @@
 #define NAV_MAC     6
 #define MOV_WIN     7
 #define MOV_WIN_MAC 8
-#define ACCENT      9
+#define ACCENT      9   // accent_layer node, read by src/accent_led.c (blue light)
 #define NUM         10
 #define FN          11
 #define BOARD       12
@@ -317,7 +317,8 @@
 
         // Tap Alt, then one key. Sends AltGr+key for the qwerty-fr layout
         // (install qwerty-fr on each computer). Hold Shift too for capitals.
-        accent_layer {
+        // The underglow is blue while this layer is on (src/accent_led.c).
+        accent_layer: accent_layer {
             display-name = "ACCENT";
             bindings = <
 &trans    &kp RA(Q)  &kp RA(N3)  &kp RA(W)  &kp RA(E)  &trans                              &none                  &kp RA(N7)  &kp RA(U)  &kp RA(N8)    &kp RA(N9)    &kp RA(P)  &trans

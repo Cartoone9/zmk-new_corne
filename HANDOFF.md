@@ -32,7 +32,7 @@ Temporary note between Claude sessions on the user's computers. Delete this file
 | Left middle thumb [43] | Shift; double tap = Caps Lock + RGB toggle | unchanged |
 | Right inner thumb [45] | Backspace, hold = CODE; **Shift+tap = Ctrl+Backspace** (word delete) | was Alt+Backspace before |
 | Right middle thumb [46] | Enter | unchanged |
-| Right outer thumb [47] | **hold = Alt, tap = next key from ACCENT** | balanced hold-tap, 200 ms |
+| Right outer thumb [47] | **hold = Alt, tap = next key from ACCENT** | balanced hold-tap, 200 ms; **the underglow is blue while ACCENT is on** (new, 2026-11-30, `src/accent_led.c`) |
 | Top right [12] | Alt+Space (launcher) | unchanged |
 | [27] / [41] | Home / End | unchanged |
 | Combos | J+K Esc, D+F NUM, S+D+F FN, C+V MOV_WIN, / + End BOARD | unchanged |
@@ -161,6 +161,7 @@ Machine: macOS 26 (Darwin 25.5), kitty 0.51.1, zsh + oh-my-zsh. Dotfiles: `~/dot
 
 - **Flash** both halves with the newest successful "Build ZMK firmware" run on `keymap-v2` (BOARD + [0] puts the left half in the bootloader, BOARD + H the right half; or the reset buttons).
 - If keymap changes were ever saved with ZMK Studio, the saved keymap can override the new one: restore the stock keymap in Studio, or flash `settings_reset` (this also clears the Bluetooth pairings).
+- **ACCENT light** (any computer): tap the right outer thumb; both halves must turn light sky blue (hue 200, user asked for a visible blue, not dark blue) for as long as the ACCENT layer is on (until the next key, or the sticky layer's own 1 s timeout), then go back off (LEDs are off by default). Turn Caps Lock on (red), tap the accent key again: blue, then back to red. Turn Caps Lock off: the light goes off. `src/accent_led.c` saves the underglow state when ACCENT turns on (on/off, color, effect), sets blue + solid + on through the behavior queue (so the right half gets the commands too, like the Caps Lock macro), and puts the saved state back when ACCENT turns off. Not compiled locally: check the CI build.
 - **Pair the Corne with the ThinkPad** on a PC profile (anything but BT 2), then run `hyprctl devices`: the Corne should show `l "us_qwerty-fr"` with `o ""`. Then test the accents and the NAV keys on Linux with the real keyboard.
 - **Mac, user steps** (not done by Claude): install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), link its config (now `~/dotfiles/macos/aerospace`, done by `install.sh --links-only`), start it and allow Accessibility; quit Rectangle and remove it from the login items; add the qwerty-fr input source and remove U.S., then log out and in; restart kitty (`macos_option_as_alt` needs a restart). Then check the config with `aerospace reload-config --dry-run`.
 - **Mac, hardware checks** (pair BT 2; the nice!view must show `MAC`): in kitty, every ACCENT key types its character (é must not close the window), Shift for capitals; EXTRA + D + ←/→ jumps words and Shift + Backspace deletes a word, in kitty and in VS Code; NAV + H/J/K/L, 1..4, S, Q, F drive AeroSpace; MOV_WIN + arrows swap windows; Cmd+C/V on the left outer thumb; EXTRA + Y locks.
