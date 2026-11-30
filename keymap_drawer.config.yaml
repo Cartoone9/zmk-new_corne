@@ -219,9 +219,9 @@ parse_config:
     "&rgb_ug RGB_HUD": "Hue −"
     "&rgb_ug RGB_SAI": "Sat +"
     "&rgb_ug RGB_SAD": "Sat −"
-    "&bt BT_SEL 0": BT 1
+    "&bt BT_SEL 0": "BT 1 (PC)"
     "&bt BT_SEL 1": "BT 2 (Mac)"
-    "&bt BT_SEL 2": BT 3
+    "&bt BT_SEL 2": "BT 3 (Linux)"
     "&bt BT_SEL 3": BT 4
     "&bt BT_SEL 4": BT 5
     "&bt BT_CLR": Clear BT

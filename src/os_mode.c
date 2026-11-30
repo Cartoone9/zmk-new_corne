@@ -22,7 +22,8 @@
 /* Builds whose keymap has no mac_layer node (e.g. settings_reset) get nothing */
 #if DT_NODE_EXISTS(MAC_LAYER_NODE)
 
-/* BT_SEL 1 ("BT 2" on the BOARD layer) is the Mac. Add more with BIT(n) | BIT(m). */
+/* BT_SEL 1 ("BT 2" on the BOARD layer) is the Mac; BT 1 (PC) and BT 3 (Linux) stay in PC mode.
+ * Add more with BIT(n) | BIT(m). */
 #define MAC_PROFILES BIT(1)
 
 /* Layer ids follow the order of the layer nodes in the keymap */

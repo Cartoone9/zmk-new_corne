@@ -603,9 +603,9 @@ layers:
   - {type: none}
   - {type: none}
   - {type: none}
-  - BT 1
+  - BT 1 (PC)
   - BT 2 (Mac)
-  - BT 3
+  - BT 3 (Linux)
   - BT 4
   - BT 5
   - {type: none}

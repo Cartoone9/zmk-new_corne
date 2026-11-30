@@ -355,7 +355,8 @@
         };
 
         // Bootloader on each half (each half flashes on its own; the right one is on H,
-        // reachable while the right pinky holds the combo); PC/Mac mode by hand on N/M
+        // reachable while the right pinky holds the combo); PC/Mac mode by hand on N/M.
+        // Bluetooth profiles: BT 1 = PC, BT 2 = Mac, BT 3 = Linux (ThinkPad P14s), BT 4 and BT 5 free
         board_layer {
             display-name = "BOARD";
             bindings = <
