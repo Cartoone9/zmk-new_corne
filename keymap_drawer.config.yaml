@@ -115,7 +115,7 @@ parse_config:
     "&kp LG(ESC)": Power menu
     "&kp LC(LG(Q))": Lock
     "&kp PSCRN": PrtSc
-    "&kp LG(LS(N4))": PrtSc
+    "&kp LC(LG(LS(N4)))": PrtSc
     "&kp LC(A)": Select all
     "&kp LG(A)": Select all
     "&kp LC(Z)": Undo
@@ -134,30 +134,30 @@ parse_config:
     "&kp LA(N2)": WS 2
     "&kp LA(N3)": WS 3
     "&kp LA(N4)": WS 4
-    "&kp RG(N1)": WS 1
-    "&kp RG(N2)": WS 2
-    "&kp RG(N3)": WS 3
-    "&kp RG(N4)": WS 4
+    "&kp LC(LA(N1))": WS 1
+    "&kp LC(LA(N2))": WS 2
+    "&kp LC(LA(N3))": WS 3
+    "&kp LC(LA(N4))": WS 4
     "&kp LA(LS(N1))": "Send 1"
     "&kp LA(LS(N2))": "Send 2"
     "&kp LA(LS(N3))": "Send 3"
     "&kp LA(LS(N4))": "Send 4"
-    "&kp RG(LS(N1))": "Send 1"
-    "&kp RG(LS(N2))": "Send 2"
-    "&kp RG(LS(N3))": "Send 3"
-    "&kp RG(LS(N4))": "Send 4"
+    "&kp LC(LA(LS(N1)))": "Send 1"
+    "&kp LC(LA(LS(N2)))": "Send 2"
+    "&kp LC(LA(LS(N3)))": "Send 3"
+    "&kp LC(LA(LS(N4)))": "Send 4"
     "&kp LA(S)": "WS tmp"
-    "&kp RG(S)": "WS tmp"
+    "&kp LC(LA(S))": "WS tmp"
     "&kp LA(LS(S))": "Send tmp"
-    "&kp RG(LS(S))": "Send tmp"
+    "&kp LC(LA(LS(S)))": "Send tmp"
     "&kp LA(W)": Close
     "&kp RG(W)": Close
     "&kp LA(Q)": Quit
-    "&kp RG(Q)": Quit
+    "&kp LC(LA(Q))": Quit
     "&kp LA(N)": New window
     "&kp RG(N)": New window
     "&kp LA(F)": Focus full
-    "&kp RG(F)": Focus full
+    "&kp LC(LA(F))": Focus full
     "&kp LS(TAB)": "⇤ Tab"
 
     # Focus (NAV middle row)
@@ -165,10 +165,10 @@ parse_config:
     "&kp LA(J)": "Focus ↓"
     "&kp LA(K)": "Focus ↑"
     "&kp LA(L)": "Focus →"
-    "&kp RG(H)": "Focus ←"
-    "&kp RG(J)": "Focus ↓"
-    "&kp RG(K)": "Focus ↑"
-    "&kp RG(L)": "Focus →"
+    "&kp LC(LA(H))": "Focus ←"
+    "&kp LC(LA(J))": "Focus ↓"
+    "&kp LC(LA(K))": "Focus ↑"
+    "&kp LC(LA(L))": "Focus →"
 
     # MOV_WIN (C+V) / MOV_WIN_MAC
     "&kp LG(LEFT)": "Move ←"

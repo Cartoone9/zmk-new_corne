@@ -249,11 +249,13 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        // macOS: Option (word jump/delete) on D like Ctrl on PC, Ctrl on S, Cmd shortcuts
+        // macOS: Option (word jump/delete) on D like Ctrl on PC, Ctrl on S, Cmd shortcuts.
+        // No power menu on macOS: T does nothing. PrtSc = Ctrl+Cmd+Shift+4 (area to the
+        // clipboard): AeroSpace uses Cmd+Shift+1..4 to send windows to workspaces
         extra_mac_layer {
             display-name = "EXTRA_MAC";
             bindings = <
-&trans    &trans           &trans        &trans         &trans          &trans                                  &none                 &kp LC(LG(Q)) &trans     &trans    &kp LG(LS(N4)) &trans  &trans
+&trans    &trans           &trans        &trans         &trans          &none                                   &none                 &kp LC(LG(Q)) &trans     &trans    &kp LC(LG(LS(N4))) &trans  &trans
 &trans    &trans           &kp LCTRL     &kp LALT       &trans          &trans                         &none    &none    &none        &trans        &trans     &trans    &trans     &kp LG(A)  &trans
 &trans    &trans           &trans        &trans         &trans          &trans              &none               &none                 &kp LG(Z)     &kp LG(X)  &kp LG(C) &kp LG(V)  &kp LG(LS(Z)) &trans
                                          &trans         &trans          &trans                                                        &trans        &trans     &trans
@@ -272,14 +274,17 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        // macOS (no window manager): Alt+key becomes Cmd+key, Cmd+Tab for the app switch.
+        // macOS (AeroSpace): Alt+key becomes Ctrl+Option+key, the AeroSpace binds
+        // (~/.config/aerospace/aerospace.toml). Not plain Option: AeroSpace cannot tell
+        // Left from Right Option, and Right Option+key types the qwerty-fr accents.
+        // W / N stay app keys: Cmd+W close, Cmd+N new window. Cmd+Tab for the app switch.
         // Right Cmd (RG) acts like Cmd on macOS; it keeps these codes apart from the
-        // Super+J/K of MOV_WIN in the keymap drawing
+        // other Cmd+key labels in the keymap drawing
         nav_mac_layer {
             display-name = "NAV_MAC";
             bindings = <
-&trans    &kp RG(LS(S))     &kp RG(LS(N1))     &kp RG(LS(N2))     &kp RG(LS(N3))     &kp RG(LS(N4))             &none                   &kp RG(Q)        &kp RG(W)        &kp RG(N)        &kp RG(F)        &trans    &trans
-&trans    &kp RG(S)         &kp RG(N1)         &kp RG(N2)         &kp RG(N3)         &kp RG(N4)         &none  &none    &none          &kp RG(H)        &kp RG(J)        &kp RG(K)        &kp RG(L)        &trans    &trans
+&trans    &kp LC(LA(LS(S))) &kp LC(LA(LS(N1))) &kp LC(LA(LS(N2))) &kp LC(LA(LS(N3))) &kp LC(LA(LS(N4)))         &none                   &kp LC(LA(Q))    &kp RG(W)        &kp RG(N)        &kp LC(LA(F))    &trans    &trans
+&trans    &kp LC(LA(S))     &kp LC(LA(N1))     &kp LC(LA(N2))     &kp LC(LA(N3))     &kp LC(LA(N4))     &none  &none    &none          &kp LC(LA(H))    &kp LC(LA(J))    &kp LC(LA(K))    &kp LC(LA(L))    &trans    &trans
 &trans    &trans            &trans             &trans             &trans             &trans             &none             &none                   &trans           &trans           &kp LGUI         &trans           &trans    &trans
                                                &trans             &trans             &trans                                                       &trans           &trans           &trans
             >;
@@ -297,7 +302,8 @@
             sensor-bindings = <&scroll_encoder>;
         };
 
-        // macOS: Super+... becomes Ctrl+Option+Cmd+... (Cmd+arrows edit text on macOS)
+        // macOS: Super+... becomes Ctrl+Option+Cmd+... (Cmd+arrows edit text on macOS).
+        // AeroSpace swaps windows on the arrows; the other keys are unbound, like on Linux
         mov_win_mac_layer {
             display-name = "MOV_WIN_MAC";
             bindings = <
