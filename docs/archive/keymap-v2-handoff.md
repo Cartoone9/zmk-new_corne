@@ -1,6 +1,8 @@
-# Handoff: keymap v2 (Linux and Mac sides done, flash and test next)
+# Handoff: keymap v2 (archived)
 
-Temporary note between Claude sessions on the user's computers. Delete this file before merging `keymap-v2` into `main`.
+> **Archived on 2026-11-30**, when `keymap-v2` was merged into `main`. Both halves were flashed and everything works. The "Status" and "Not done yet" sections below are the state before the flash; they are kept as written.
+
+Note between Claude sessions on the user's computers during the keymap v2 work (formerly `HANDOFF.md` at the repo root).
 
 ## Status (2026-11-30)
 
