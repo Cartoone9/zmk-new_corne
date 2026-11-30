@@ -115,7 +115,7 @@ Machine: Fedora 44, Hyprland 0.56 with the **Lua** config (`~/dotfiles/.config/h
   - The right outer thumb [47] decides Alt vs accent by timing: hold it, press the letter, release the letter, then the thumb, and it is always Alt. A fast roll that releases the thumb first gives the accent (e.g. â instead of Alt+Q). NAV's Alt+Q/W/N never have that problem. For Alt+mouse drag, hold the thumb a moment before clicking.
   - With Super on the pinky corner [28], Super+Tab / Super+Shift+Tab (Hyprland groups) need the left pinky twice; Alt+Ctrl+Tab does the same job.
   - Alt+Enter cannot be pressed with the thumb Alt (Alt and Enter are both right-thumb keys). It works as EXTRA + S + Enter. Moot now: the user stops using terminal panes.
-- Commits: dotfiles `bd20d77` (qwerty-fr, caps), `6320fca` (binds), `16dd5f7` (zsh), on `main` but **not pushed** as of this note. corne `c5d9a22` (Power menu key) + `e97d116` (drawing).
+- Commits: dotfiles `bd20d77` (qwerty-fr, caps), `6320fca` (binds), `16dd5f7` (zsh), pushed to `main`. corne `c5d9a22` (Power menu key) + `e97d116` (drawing).
 
 ## Linux habits to match (for a Mac window manager)
 
@@ -142,7 +142,6 @@ Hyprland binds the user relies on (dwindle tiling; mainMod = Alt):
 - **Flash** both halves with the newest successful "Build ZMK firmware" run on `keymap-v2` (BOARD + [0] puts the left half in the bootloader, BOARD + H the right half; or the reset buttons).
 - If keymap changes were ever saved with ZMK Studio, the saved keymap can override the new one: restore the stock keymap in Studio, or flash `settings_reset` (this also clears the Bluetooth pairings).
 - **Pair the Corne with the ThinkPad** on a PC profile (anything but BT 2), then run `hyprctl devices`: the Corne should show `l "us_qwerty-fr"` with `o ""`. Then test the accents and the NAV keys on Linux with the real keyboard.
-- Push the three dotfiles commits (ThinkPad, `~/dotfiles`).
 
 ## Decisions (do not suggest these again)
 
