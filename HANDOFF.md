@@ -1,4 +1,4 @@
-# Handoff: keymap v2 (Linux side done, Mac next)
+# Handoff: keymap v2 (Linux and Mac sides done, flash and test next)
 
 Temporary note between Claude sessions on the user's computers. Delete this file before merging `keymap-v2` into `main`.
 
@@ -6,21 +6,15 @@ Temporary note between Claude sessions on the user's computers. Delete this file
 
 - The keymap was reworked on the Mac (2026-11-29/30) so one firmware works on macOS, Linux (ThinkPad) and a future Windows work laptop.
 - **Linux side: done** on the ThinkPad (2026-11-30), see "Linux side: results". The keymap got one new key there: EXTRA + T = Super+Esc (power menu).
-- **Firmware**: built on GitHub Actions (all four builds pass), **not flashed yet**. The Corne is not paired with the ThinkPad yet.
-- **Next session: the Mac.** See "Goal of the next session".
+- **Mac side: done** on the Mac (2026-11-30), see "Mac side: results". AeroSpace replaces Rectangle; NAV_MAC now sends Ctrl+Option (AeroSpace binds) instead of Cmd; EXTRA + T does nothing on the Mac.
+- **Firmware**: the build before the Mac changes passed; rebuild after the push. **Not flashed yet.** The Corne is not paired with the ThinkPad yet.
+- **Next session: flash and test on real hardware** (see "Not done yet").
 
-## Goal of the next session (Mac)
+## Goal of the next session
 
-1. **Make sure Mac mode makes sense**: walk through "What changes in Mac mode" below and check each key does something sensible on macOS. Known loose ends:
-   - **NAV_MAC** sends Right Cmd + the PC keys, and with no window manager those land on app shortcuts: Cmd+S saves (labelled "WS tmp"), Cmd+1..4 switch browser/editor tabs ("WS 1..4"), Cmd+H hides the app ("Focus ←"), Cmd+F opens Find ("Focus full"), Cmd+J/K/L do app-specific things. Only Cmd+Q / Cmd+W / Cmd+N / Cmd+Tab really match their labels.
-   - **EXTRA + T** (new, Power menu): EXTRA_MAC is transparent there, so Mac mode sends Cmd+Esc. Give it a Mac meaning or make it `&none` in EXTRA_MAC.
-   - **MOV_WIN_MAC** sends Ctrl+Option+Cmd + arrows / U I J K / Enter / Shift+Enter: free for a window tool to use.
-   - Still to do from before: remove the ABC/U.S. input source, restart, set the terminal to "left Option as Meta". The word delete in Mac mode is Left Option + Backspace, so it needs that setting to reach zsh as `ESC DEL` (zsh binds it to backward-kill-word by default).
-2. **Maybe add a tiling window manager** so the Mac matches the Linux habits (table "Linux habits to match" below). Then point NAV_MAC (and maybe MOV_WIN_MAC) at its binds instead of Cmd+key.
-   - **Accent conflict**: on the Mac, Option is the qwerty-fr accent key, and ACCENT sends **Right** Option + key (e.g. Right Option+W = é). A window manager bound on plain Option/Alt would eat those. Check whether the tool can bind Left Option only. If not, bind it on a modifier combo that is free (e.g. Ctrl+Option, or Ctrl+Option+Cmd like MOV_WIN_MAC) and make NAV_MAC send that.
-   - Candidates to evaluate: AeroSpace (i3-like tiling with its own workspaces, no SIP change; its default config already uses Alt+H/J/K/L focus and Alt+1..9 workspaces, close to the Linux binds), yabai + skhd (some features need SIP partly disabled), Amethyst. Verify current facts before choosing.
-   - The user now prefers one terminal window per shell (new window, tiled by the window manager) over terminal panes, so the window manager should also tile terminal windows.
-3. Keep the keymap stable apart from the Mac overlays: it is in a learning period (see "Decisions").
+1. Flash both halves, pair BT 1 (ThinkPad) and BT 2 (Mac).
+2. Run the hardware checks in "Not done yet" on each computer.
+3. Keep the keymap stable: it is in a learning period (see "Decisions"). Fix only real bugs found in the tests.
 
 ## How the keymap works now
 
@@ -94,12 +88,14 @@ Everything not listed is the same as PC mode (ACCENT sends Right Option + the sa
 | BASE | Shift + tap Backspace [45] | Ctrl+Backspace | **Option+Backspace** (Left Option) |
 | BASE | Right outer thumb [47] | hold Alt | hold **Option** (Left), tap = ACCENT |
 | EXTRA | Y | Super+Backspace | **Ctrl+Cmd+Q** (lock) |
-| EXTRA | T | Super+Esc | **Cmd+Esc** (transparent, undecided) |
-| EXTRA | O | PrtSc | **Cmd+Shift+4** (area screenshot) |
+| EXTRA | T | Super+Esc | **nothing** (`&none`: no power menu on macOS) |
+| EXTRA | O | PrtSc | **Ctrl+Cmd+Shift+4** (area screenshot to the clipboard; Cmd+Shift+4 belongs to AeroSpace) |
 | EXTRA | A / S / D / F | Super / Alt / Ctrl / Shift | Cmd / **Ctrl** / **Option** / Shift (D + arrows = Option+arrows, word jump) |
 | EXTRA | ; and N M , . / | Ctrl+A, Ctrl+Z/X/C/V, Ctrl+Shift+Z | **Cmd**+A, Cmd+Z/X/C/V, Cmd+Shift+Z |
-| NAV | all Alt+key | Alt+… | **Right Cmd**+… (see the loose ends above); `,` = Cmd for Cmd+Tab |
-| MOV_WIN | all Super+key | Super+… | **Ctrl+Option+Cmd**+… (no effect without a window tool) |
+| NAV | Alt+key | Alt+… | **Ctrl+Option**+… (AeroSpace: focus H/J/K/L, workspaces 1..4 and S, + Shift to send, Q close, F full screen) |
+| NAV | W / N | Alt+W / Alt+N | **Cmd+W / Cmd+N** (app close / new window; kitty: new window in the same folder) |
+| NAV | `,` | Alt | **Cmd** (hold `,` + M = Cmd+Tab) |
+| MOV_WIN | all Super+key | Super+… | **Ctrl+Option+Cmd**+… (AeroSpace swaps on the arrows; the other keys are unbound, like on Linux) |
 
 ## Linux side: results (ThinkPad, 2026-11-30)
 
@@ -137,11 +133,34 @@ Hyprland binds the user relies on (dwindle tiling; mainMod = Alt):
 | Super+Backspace / Super+Esc | lock / power menu | EXTRA + Y / EXTRA + T |
 | Alt + drag, Alt + right-drag | move / resize with the mouse | thumb Alt |
 
+## Mac side: results (2026-11-30)
+
+Machine: macOS 26 (Darwin 25.5), kitty 0.51.1, zsh + oh-my-zsh. Dotfiles: `~/dotfiles`, branch `macos`. kitty config: its own repo `Cartoone9/Kitty-config` (branch `macos`) at `~/.config/kitty`.
+
+- **qwerty-fr**: the Homebrew cask (0.7.3) put it in `/Library/Keyboard Layouts/qwerty-fr.bundle` (system-wide, not the user folder). Its Option layer, read from the `.keylayout`, gives every ACCENT character (W é, 3 ê, E è, A à, Q â, D ë, C ç, U ù, 7 û, 8 î, 9 ô, K ï, P œ, [ «, ] »). Other Option keys that type something: B ß, N ñ, M math dead key, H ÿ, J ü, L ö, S æ.
+- **Rectangle** was found starting at login with shortcuts on plain Option: Option+arrows (halves), Option+U/I/J/K (corners), Option+Enter (maximize). They took Option+←/→ (the Mac word jump, EXTRA + D + arrows) and most likely Right Option+U/K (ù, ï). Replaced by AeroSpace.
+- **AeroSpace** (tiling, like Hyprland): config in `~/dotfiles/.config/aerospace/aerospace.toml`, linked to `~/.config/aerospace` by `install.sh` on macOS. Every bind is on **Ctrl+Option** (Ctrl+Option+Cmd for the swaps), never plain Option: AeroSpace modifiers are only `cmd`, `alt`, `ctrl`, `shift` (no left/right), and plain Option + key types qwerty-fr characters.
+  - Ctrl+Option + H/J/K/L focus; + 1..4 workspace; + Shift + 1..4 send the window (focus follows); + S / Shift + S workspace "S" (stands in for Hyprland's "tmp" special workspace: `workspace --auto-back-and-forth S`, since AeroSpace has no scratchpad); + Q `close`; + F `fullscreen` (keeps the outer gaps); + V float toggle.
+  - Cmd+1..4 also go to workspace 1..4, and Cmd+Shift+1..4 also send the window (the user's old macOS desktop keys, laptop keyboard habit). For this, macOS "Switch to Desktop 1-4" and the screenshot keys Cmd+Shift+3 / Cmd+Shift+4 must be off (Keyboard Shortcuts > Mission Control / Screenshots), and only one macOS desktop is used (AeroSpace makes its own workspaces). Cmd+1..4 no longer select browser/editor tabs. Cmd+Shift+5 still opens the screenshot tool, and EXTRA + O sends Ctrl+Cmd+Shift+4 on the Mac.
+  - Ctrl+Option+Cmd + arrows: `swap` with the neighbour (MOV_WIN, like Super+arrows).
+  - **Speed problem, solved 2026-11-30**: opening and closing windows took 1.5-3 s to retile, for every app. Cause: AeroSpace finds new/closed windows in a "complete refresh" that asks every running app and waits for all answers (AeroSpace issue #1615). A stuck Firefox process did not answer one call, so every refresh waited the 1.5 s timeout. **Restarting Firefox fixed it.** If it comes back, restart Firefox first; if it is frequent, try `accessibility.force_disabled = 1` in Firefox `about:config` (untested).
+  - How it was found: AeroSpace writes signposts to the macOS log. `/usr/bin/log show --last 5m --signpost --style compact --predicate 'process == "AeroSpace" AND eventType == "signpostEvent" AND signpostName BEGINSWITH "get"'`, pair begin/end per thread ID: one thread (= one app) had every `get` at exactly 1.50 s. Quitting apps one at a time shows which one. Do not poll `aerospace list-windows` while measuring: every CLI call starts a refresh and hides or distorts the delay.
+  - AeroSpace's own `close` (Ctrl+Option+Q = NAV + Y, the same key as Alt+Q on Linux) retiles at once even when an app is stuck, because AeroSpace removes the window itself.
+  - Gaps 14 (inner and outer), like Hyprland's gaps_in 7 per side / gaps_out 14.
+  - Dwindle ("snail") tiling like Hyprland, always side by side first (user's choice: 1 | 2, then 2 / 3, then 3 | 4...): an `on-window-detected` callback runs `~/.config/aerospace/dwindle.sh`, which sets the workspace root to h_tiles (`layout --root`, because closing windows can flatten the tree and turn the root vertical), then joins each new window (from the 3rd tiled one on a workspace) with the previously focused window using `join-with` (left in an h_tiles parent, up in a v_tiles one), so each new window turns the split by 90°. It relies on AeroSpace inserting a new window right after the most recent window (source, v0.21.3).
+  - Service mode: Ctrl+Option+Shift+; then Esc (reload config), R (reset layout), F (float toggle), Backspace (close all but current).
+- **kitty**: the kitty docs say kitty treats both Option keys as Alt for its own shortcuts, and these win over typing. So `map alt+w close_window` would close the window when typing é (Right Option+W), and `alt+[` / `alt+]` would eat « ». New `~/.config/kitty/macos.conf`, loaded by `include ${KITTY_OS}.conf` at the end of `kitty.conf`: `macos_option_as_alt left` (Left Option = Meta for zsh, Right Option types accents), `no_op` on alt+w/b/n/m/[/]/f/left/right, and `cmd+n` = new OS window in the same folder (the Mac side of NAV's Alt+N). Checked by loading the config with kitty's own Python: the last map of each of these keys is the `no_op`. `alt+enter` (pane) stays.
+- **zsh**: kitty sends `^[[1;3D` / `^[[1;3C` for Left Option+←/→; oh-my-zsh binds only the Ctrl versions. Added `backward-word` / `forward-word` binds in `~/dotfiles/.zshrc` (branch `macos`). Option+Backspace (`^[^?`) already deletes a word in zsh.
+- **Launcher**: Mac mode's top right key sends Cmd+Space. On this Mac, Spotlight and Raycast are both set to Cmd+Space.
+- **Shortcut audit (2026-11-30)**: every NAV_MAC / MOV_WIN_MAC key matches an AeroSpace bind; qwerty-fr has no dead keys on the plain and Shift levels (CODE's ` ~ ^ ' " type directly). macOS system shortcuts that take Corne keys, to turn off in Keyboard Shortcuts: Show Desktop F11 / Shift+F11 (VS Code Step Into / Step Out), "Move focus to the window toolbar" Ctrl+F5 (VS Code Run Without Debugging), "Select the previous input source" Ctrl+Space and the next one Ctrl+Option+Space (VS Code Trigger Suggest; with U.S. still enabled next to qwerty-fr, Ctrl+Space switched the layout and broke the accents: remove U.S.).
+
 ## Not done yet
 
 - **Flash** both halves with the newest successful "Build ZMK firmware" run on `keymap-v2` (BOARD + [0] puts the left half in the bootloader, BOARD + H the right half; or the reset buttons).
 - If keymap changes were ever saved with ZMK Studio, the saved keymap can override the new one: restore the stock keymap in Studio, or flash `settings_reset` (this also clears the Bluetooth pairings).
 - **Pair the Corne with the ThinkPad** on a PC profile (anything but BT 2), then run `hyprctl devices`: the Corne should show `l "us_qwerty-fr"` with `o ""`. Then test the accents and the NAV keys on Linux with the real keyboard.
+- **Mac, user steps** (not done by Claude): install AeroSpace (`brew install --cask nikitabobko/tap/aerospace`), link its config (`ln -s ~/dotfiles/.config/aerospace ~/.config/aerospace`), start it and allow Accessibility; quit Rectangle and remove it from the login items; add the qwerty-fr input source and remove U.S., then log out and in; restart kitty (`macos_option_as_alt` needs a restart). Then check the config with `aerospace reload-config --dry-run`.
+- **Mac, hardware checks** (pair BT 2; the nice!view must show `MAC`): in kitty, every ACCENT key types its character (é must not close the window), Shift for capitals; EXTRA + D + ←/→ jumps words and Shift + Backspace deletes a word, in kitty and in VS Code; NAV + H/J/K/L, 1..4, S, Q, F drive AeroSpace; MOV_WIN + arrows swap windows; Cmd+C/V on the left outer thumb; EXTRA + Y locks.
 
 ## Decisions (do not suggest these again)
 
@@ -154,7 +173,13 @@ Decided on the ThinkPad (2026-11-30):
 - **Separate terminal windows (Alt+N) instead of kitty panes.** The pane keys stay in kitty as a fallback.
 - `caps:escape` stays on the laptop keyboard.
 
+Decided on the Mac (2026-11-30):
+- **AeroSpace instead of Rectangle**, with every bind on Ctrl+Option (or Ctrl+Option+Cmd), never plain Option (qwerty-fr accents).
+- **NAV's W and N stay Cmd+W / Cmd+N on the Mac** (app keys), not AeroSpace binds.
+- **No power menu on the Mac**: EXTRA + T does nothing there.
+- **No Alt+Shift+H/J/K/L window move on the Mac** (it would need plain Option); MOV_WIN + arrows swap instead.
+
 ## Other computers (for reference)
 
-- **Mac**: qwerty-fr installed (user folder). Still to do: remove the ABC/U.S. input source, restart, terminal "left Option as Meta". No window manager yet (see "Goal of the next session"): NAV sends Cmd+key (right Cmd, `RG`), the right outer thumb is Option, MOV_WIN sends Ctrl+Option+Cmd+… (no effect without a window tool).
+- **Mac**: see "Mac side: results". NAV sends Ctrl+Option+key (AeroSpace), W/N send Cmd+W/Cmd+N, the right outer thumb is Option, MOV_WIN sends Ctrl+Option+Cmd+… (AeroSpace swaps on the arrows).
 - **Windows** (later): install qwerty-fr; GlazeWM binds for NAV/MOV_WIN (bind `lalt`, not `alt`, so AltGr accents do not trigger them; Win+U/I/K are Windows shortcuts); lock with [28]+L (Win+L) because the Lock key sends Super+Backspace; EXTRA + T sends Win+Esc there (closes Magnifier, otherwise nothing); test Ctrl+Alt+letter shortcuts in Visual Studio (Windows treats Ctrl+Alt as AltGr).
